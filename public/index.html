@@ -1,0 +1,658 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">finance <span id="serverStatus" title="Server connection" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#6b7280;margin-left:4px;vertical-align:middle;"></span></div>
+    <ul class="nav-list">
+      <li class="nav-item">
+        <button class="nav-btn active" data-page="overview">
+          <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Overview
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-btn" data-page="transactions">
+          <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+          </svg>
+          Transactions
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-btn" data-page="subscriptions">
+          <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Subscriptions
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-btn" data-page="budget">
+          <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          Budget
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-btn" data-page="reimbursement">
+          <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a5 5 0 00-10 0v2M5 11h14l-1 9H6l-1-9z" />
+          </svg>
+          Reimbursement
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-btn" data-page="buylist">
+          <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 7h14M9 20a1 1 0 100 2 1 1 0 000-2zm8 0a1 1 0 100 2 1 1 0 000-2z" />
+          </svg>
+          Buy List
+        </button>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ── OVERVIEW PAGE ── -->
+    <div class="page active" id="page-overview">
+      <h1 class="page-title">Overview</h1>
+
+      <div class="stats-grid">
+        <div class="stat-card dark">
+          <p class="stat-label">Expenses</p>
+          <p class="stat-value" id="overviewExpenses">$0.00</p>
+        </div>
+        <div class="stat-card income-card">
+          <p class="stat-label">Income</p>
+          <p class="stat-value" id="overviewIncome">$0.00</p>
+        </div>
+        <div class="stat-card net-card">
+          <p class="stat-label">Net Total</p>
+          <p class="stat-value" id="overviewNet">$0.00</p>
+        </div>
+      </div>
+
+      <div class="overview-filter-card">
+        <div class="overview-filter-top">
+          <div>
+            <div class="overview-filter-title">Overview range</div>
+            <div class="overview-filter-caption" id="overviewFilterCaption">Choose a time range</div>
+          </div>
+          <div class="overview-mode-tabs" id="overviewModeTabs">
+            <button class="overview-mode-btn active" type="button" data-overview-mode="all">All</button>
+            <button class="overview-mode-btn" id="overviewThisMonthBtn" type="button">This Month</button>
+            <button class="overview-mode-btn" type="button" data-overview-mode="month">Month</button>
+            <button class="overview-mode-btn" type="button" data-overview-mode="quarter">Quarter</button>
+            <button class="overview-mode-btn" type="button" data-overview-mode="year">Year</button>
+            <select class="overview-year-select hidden" id="overviewYearSelect" aria-label="Select overview year"></select>
+          </div>
+        </div>
+        <div class="overview-period-scroller" id="overviewPeriodOptions"></div>
+      </div>
+
+      <div class="overview-analytics-grid">
+        <div class="card">
+          <h2 class="card-title">Category Breakdown</h2>
+          <div id="overviewBreakdown"></div>
+        </div>
+
+        <div class="card expense-chart-card">
+          <div class="chart-summary-row">
+            <div>
+              <h2 class="card-title" id="expenseChartTitle" style="margin-bottom:0;">Cumulative Expenses Graph</h2>
+              <p class="chart-caption" id="expenseChartCaption">Cumulative spending over time</p>
+            </div>
+            <div class="chart-badge" id="expenseChartBadge">$0.00 total</div>
+          </div>
+          <div class="expense-chart-wrap">
+            <svg class="expense-chart" id="expenseChart" viewBox="0 0 720 460" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+          <div class="chart-switch-row" id="chartModeButtons">
+            <button class="chart-switch-btn active" type="button" data-chart-mode="expenses">Expenses</button>
+            <button class="chart-switch-btn" type="button" data-chart-mode="income">Income</button>
+            <button class="chart-switch-btn" type="button" data-chart-mode="total">Total</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <h2 class="card-title" style="margin-bottom:0;">Recent Transactions</h2>
+          <button id="viewAllBtn" style="background:none; border:none; cursor:pointer; font-size:13px; font-weight:600; color:var(--text-muted); display:flex; align-items:center; gap:4px; padding:4px 0; border-radius:0;">
+            View All <span style="font-size:16px; line-height:1;">›</span>
+          </button>
+        </div>
+        <div id="overviewRecentList"></div>
+      </div>
+
+      <div class="card">
+        <div class="money-calendar" id="moneyCalendar">
+          <div class="money-calendar-header">
+            <div>
+              <h3 class="money-calendar-title" id="moneyCalendarTitle">Money Calendar</h3>
+              <p class="money-calendar-caption" id="moneyCalendarCaption">Daily net and upcoming subscriptions</p>
+            </div>
+            <div class="money-calendar-controls">
+              <button class="calendar-icon-btn" id="calendarPrevBtn" type="button" aria-label="Previous period">‹</button>
+              <select class="calendar-period-select" id="calendarMonthSelect" aria-label="Select calendar month"></select>
+              <select class="calendar-period-select" id="calendarYearSelect" aria-label="Select calendar year"></select>
+              <div class="calendar-mode-tabs" id="calendarModeTabs">
+                <button class="calendar-mode-btn active" type="button" data-calendar-mode="month">Month</button>
+                <button class="calendar-mode-btn" type="button" data-calendar-mode="year">Year</button>
+              </div>
+              <button class="calendar-icon-btn" id="calendarNextBtn" type="button" aria-label="Next period">›</button>
+            </div>
+          </div>
+          <div class="money-calendar-grid" id="moneyCalendarGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TRANSACTIONS PAGE ── -->
+    <div class="page" id="page-transactions">
+      <h1 class="page-title">Transactions</h1>
+
+      <div class="transactions-layout">
+
+        <!-- LEFT: Add form -->
+        <div>
+          <div class="card">
+            <h2 class="card-title" id="formTitle">Add an expense</h2>
+
+            <form id="expenseForm">
+              <div class="form-group">
+                <label id="nameLabel" for="expenseName">Expense name</label>
+                <input id="expenseName" type="text" maxlength="25" required />
+                <p class="helper-text">Max 25 characters</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="expenseAmount">Amount</label>
+                  <input id="expenseAmount" type="text" inputmode="decimal" placeholder="0.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="transactionType">Type</label>
+                  <select id="transactionType">
+                    <option>Expense</option>
+                    <option>Income</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Date</label>
+                <div class="date-split-row">
+                  <input id="expenseMonth" type="text" inputmode="numeric" maxlength="2" placeholder="MM" required />
+                  <span class="date-slash">/</span>
+                  <input id="expenseDay" type="text" inputmode="numeric" maxlength="2" placeholder="DD" required />
+                  <span class="date-slash">/</span>
+                  <input id="expenseYear" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" required />
+                </div>
+                <div class="date-helper-row">
+                  <button class="today-btn" id="useTodayExpenseBtn" type="button">Use today's date</button>
+                </div>
+              </div>
+
+              <div class="form-group" id="categoryGroup">
+                <label for="expenseCategory">Category</label>
+                <select id="expenseCategory">
+                  <option>Food</option>
+                  <option>Transport</option>
+                  <option>Housing</option>
+                  <option>Shopping</option>
+                  <option>Entertainment</option>
+                  <option>Health</option>
+                  <option>School</option>
+                  <option>Business</option>
+                  <option>Subscriptions</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="expenseNote">Note</label>
+                <textarea id="expenseNote" rows="2" maxlength="50" placeholder="Optional note"></textarea>
+                <p class="helper-text">Max 50 characters</p>
+              </div>
+
+              <button class="submit-btn" id="submitBtn" type="submit">+ Add expense</button>
+              <button class="cancel-btn" id="cancelExpenseEditBtn" type="button">Cancel edit</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- RIGHT: Expense list -->
+        <div>
+          <div class="card">
+            <h2 class="card-title">Expenses</h2>
+
+            <div class="export-row">
+              <button class="export-btn primary" id="exportCsvBtn" type="button">Export CSV</button>
+              <button class="export-btn secondary" id="exportJsonBtn" type="button">Export JSON</button>
+              <button class="export-btn secondary" id="importCsvBtn" type="button">Import CSV</button>
+              <select id="importModeSelect" class="export-btn secondary" style="width:auto; padding-right:32px;">
+                <option value="append">Add onto existing</option>
+                <option value="replace">Replace existing</option>
+              </select>
+              <input id="importCsvInput" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none;" />
+            </div>
+
+            <div class="filters-section">
+              <div class="search-input-wrap">
+                <input id="searchInput" type="text" placeholder="Search transactions..." />
+              </div>
+              <div class="filter-dropdowns">
+                <select id="typeFilter">
+                  <option value="All">All transactions</option>
+                  <option value="Expense">Expenses</option>
+                  <option value="Income">Income</option>
+                </select>
+                <select id="categoryFilter">
+                  <option>All</option>
+                  <option>Food</option>
+                  <option>Transport</option>
+                  <option>Housing</option>
+                  <option>Shopping</option>
+                  <option>Entertainment</option>
+                  <option>Health</option>
+                  <option>School</option>
+                  <option>Business</option>
+                  <option>Subscriptions</option>
+                  <option>Other</option>
+                </select>
+                <select id="yearFilter">
+                  <option value="All">All years</option>
+                </select>
+                <select id="monthFilter">
+                  <option>All</option>
+                </select>
+                <select id="sortFilter">
+                  <option value="dateNewest">Date: Newest to Oldest</option>
+                  <option value="dateOldest">Date: Oldest to Newest</option>
+                  <option value="priceHigh">Price: High to Low</option>
+                  <option value="priceLow">Price: Low to High</option>
+                </select>
+              </div>
+              <div class="collapse-row">
+                <button class="collapse-btn" id="resetFiltersBtn" type="button">Reset filters</button>
+                <button class="collapse-btn" id="collapseAllBtn" type="button">Collapse all</button>
+                <button class="collapse-btn" id="expandAllBtn" type="button">Expand all</button>
+              </div>
+            </div>
+
+            <div id="expenseList" class="expense-list"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SUBSCRIPTIONS PAGE ── -->
+    <div class="page" id="page-subscriptions">
+      <h1 class="page-title">Subscriptions</h1>
+
+      <div class="subscriptions-layout">
+
+        <!-- LEFT: Add subscription form -->
+        <div>
+          <div class="card">
+            <h2 class="card-title" id="subscriptionFormTitle">Add a subscription</h2>
+
+            <form id="subscriptionForm">
+              <div class="form-group">
+                <label for="subscriptionName">Subscription name</label>
+                <input id="subscriptionName" type="text" maxlength="25" required />
+                <p class="helper-text">Max 25 characters</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="subscriptionCost">Cost</label>
+                  <input id="subscriptionCost" type="text" inputmode="decimal" placeholder="0.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="subscriptionBilling">Billing</label>
+                  <select id="subscriptionBilling">
+                    <option value="Monthly">Monthly</option>
+                    <option value="Annually">Annually</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Start date</label>
+                <div class="date-split-row">
+                  <input id="subscriptionMonth" type="text" inputmode="numeric" maxlength="2" placeholder="MM" required />
+                  <span class="date-slash">/</span>
+                  <input id="subscriptionDay" type="text" inputmode="numeric" maxlength="2" placeholder="DD" required />
+                  <span class="date-slash">/</span>
+                  <input id="subscriptionYear" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" required />
+                </div>
+                <div class="date-helper-row">
+                  <button class="today-btn" id="useTodaySubscriptionBtn" type="button">Use today's date</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subscriptionNote">Note</label>
+                <textarea id="subscriptionNote" rows="2" maxlength="50" placeholder="Optional note"></textarea>
+                <p class="helper-text">Max 50 characters</p>
+              </div>
+
+              <button class="submit-btn" id="subscriptionSubmitBtn" type="submit">+ Add subscription</button>
+              <button class="cancel-btn" id="cancelSubscriptionEditBtn" type="button">Cancel edit</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- RIGHT: Subscription list -->
+        <div>
+          <div class="sub-summary-grid">
+            <div class="sub-summary-box">
+              <p class="sub-summary-label">Est. monthly cost</p>
+              <p class="sub-summary-value" id="monthlySubscriptionTotal">$0.00</p>
+            </div>
+            <div class="sub-summary-box">
+              <p class="sub-summary-label">Est. annual cost</p>
+              <p class="sub-summary-value" id="annualSubscriptionTotal">$0.00</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Your subscriptions</h2>
+            <div class="export-row">
+              <button class="export-btn primary" id="exportSubscriptionsCsvBtn" type="button">Export CSV</button>
+              <button class="export-btn secondary" id="exportSubscriptionsJsonBtn" type="button">Export JSON</button>
+              <button class="export-btn secondary" id="importSubscriptionsCsvBtn" type="button">Import CSV</button>
+              <select id="subscriptionImportModeSelect" class="export-btn secondary" style="width:auto; padding-right:32px;">
+                <option value="append">Add onto existing</option>
+                <option value="replace">Replace existing</option>
+              </select>
+              <input id="importSubscriptionsCsvInput" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none;" />
+            </div>
+            <div id="subscriptionList" class="subscription-list"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── REIMBURSEMENT PAGE ── -->
+    <div class="page" id="page-reimbursement">
+      <h1 class="page-title">Reimbursement</h1>
+
+      <div class="transactions-layout">
+        <div>
+          <div class="card">
+            <h2 class="card-title" id="reimbursementFormTitle">Add a reimbursement</h2>
+
+            <form id="reimbursementForm">
+              <div class="form-group">
+                <label for="reimbursementFrom">From</label>
+                <input id="reimbursementFrom" type="text" maxlength="25" placeholder="Person, company, or organization" required />
+                <p class="helper-text">Max 25 characters</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="reimbursementAmount">Amount</label>
+                  <input id="reimbursementAmount" type="text" inputmode="decimal" placeholder="0.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="reimbursementStatus">Status</label>
+                  <select id="reimbursementStatus">
+                    <option>Requested</option>
+                    <option>Approved</option>
+                    <option>Paid</option>
+                    <option>Denied</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Date requested</label>
+                <div class="date-split-row">
+                  <input id="reimbursementMonth" type="text" inputmode="numeric" maxlength="2" placeholder="MM" required />
+                  <span class="date-slash">/</span>
+                  <input id="reimbursementDay" type="text" inputmode="numeric" maxlength="2" placeholder="DD" required />
+                  <span class="date-slash">/</span>
+                  <input id="reimbursementYear" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" required />
+                </div>
+                <div class="date-helper-row">
+                  <button class="today-btn" id="useTodayReimbursementBtn" type="button">Use today's date</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="reimbursementFor">For</label>
+                <input id="reimbursementFor" type="text" maxlength="25" placeholder="What is this for?" />
+                <p class="helper-text">Optional, max 25 characters</p>
+              </div>
+
+              <div class="form-group">
+                <label for="reimbursementNote">Note</label>
+                <textarea id="reimbursementNote" rows="2" maxlength="50" placeholder="Optional note"></textarea>
+                <p class="helper-text">Max 50 characters</p>
+              </div>
+
+              <button class="submit-btn" id="reimbursementSubmitBtn" type="submit">+ Add reimbursement</button>
+              <button class="cancel-btn" id="cancelReimbursementEditBtn" type="button">Cancel edit</button>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <div class="sub-summary-grid">
+            <div class="sub-summary-box">
+              <p class="sub-summary-label">Outstanding</p>
+              <p class="sub-summary-value" id="reimbursementOutstandingTotal">$0.00</p>
+            </div>
+            <div class="sub-summary-box">
+              <p class="sub-summary-label">Paid</p>
+              <p class="sub-summary-value" id="reimbursementPaidTotal">$0.00</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Your reimbursements</h2>
+            <div id="reimbursementList" class="subscription-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BUY LIST PAGE ── -->
+    <div class="page" id="page-buylist">
+      <h1 class="page-title">Buy List</h1>
+
+      <div class="transactions-layout">
+        <div>
+          <div class="card">
+            <h2 class="card-title" id="buyListFormTitle">Add an item</h2>
+
+            <form id="buyListForm">
+              <div class="form-group">
+                <label for="buyItemName">Item name</label>
+                <input id="buyItemName" type="text" maxlength="25" required />
+                <p class="helper-text">Max 25 characters</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="buyItemCost">Estimated cost</label>
+                  <input id="buyItemCost" type="text" inputmode="decimal" placeholder="0.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="buyItemPriority">Priority</label>
+                  <select id="buyItemPriority">
+                    <option>Medium</option>
+                    <option>High</option>
+                    <option>Low</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="buyItemLink">Link</label>
+                <input id="buyItemLink" type="url" placeholder="https://..." />
+              </div>
+
+              <div class="form-group">
+                <label for="buyItemStore">Store</label>
+                <input id="buyItemStore" type="text" maxlength="25" placeholder="Optional store" />
+                <p class="helper-text">Optional, max 25 characters</p>
+              </div>
+
+              <div class="form-group">
+                <label for="buyItemCategory">Category</label>
+                <select id="buyItemCategory">
+                  <option>Shopping</option>
+                  <option>Food</option>
+                  <option>Transport</option>
+                  <option>Housing</option>
+                  <option>Entertainment</option>
+                  <option>Health</option>
+                  <option>School</option>
+                  <option>Business</option>
+                  <option>Subscriptions</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="buyItemNote">Note</label>
+                <textarea id="buyItemNote" rows="2" maxlength="50" placeholder="Optional note"></textarea>
+                <p class="helper-text">Max 50 characters</p>
+              </div>
+
+              <button class="submit-btn" id="buyListSubmitBtn" type="submit">+ Add item</button>
+              <button class="cancel-btn" id="cancelBuyListEditBtn" type="button">Cancel edit</button>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <div class="sub-summary-grid">
+            <div class="sub-summary-box">
+              <p class="sub-summary-label">Total estimated cost</p>
+              <p class="sub-summary-value" id="buyListTotal">$0.00</p>
+            </div>
+            <div class="sub-summary-box">
+              <p class="sub-summary-label">Items</p>
+              <p class="sub-summary-value" id="buyListCount">0</p>
+            </div>
+          </div>
+
+          <div class="card" id="buyListMainView">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+              <h2 class="card-title" style="margin:0;">Items to buy</h2>
+              <button id="showArchiveBtn" style="background:none;border:none;font-size:13px;font-weight:600;color:var(--accent);text-decoration:underline;cursor:pointer;font-family:var(--font-body);">View Archive →</button>
+            </div>
+            <div id="buyListItems" class="subscription-list"></div>
+          </div>
+
+          <div class="card" id="buyListArchiveView" style="display:none;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <h2 class="card-title" style="margin:0;">Purchased Archive</h2>
+              <div style="display:flex;align-items:center;gap:14px;">
+                <span id="archiveCount" style="font-size:13px;color:var(--text-muted);font-weight:500;">0 items</span>
+                <button id="showBuyListBtn" style="background:none;border:none;font-size:13px;font-weight:600;color:var(--accent);text-decoration:underline;cursor:pointer;font-family:var(--font-body);">← Back to Buy List</button>
+              </div>
+            </div>
+            <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Items marked as bought. Delete to remove permanently.</p>
+            <div id="buyListArchive" class="subscription-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ── BUDGET PAGE ── -->
+    <div class="page" id="page-budget">
+      <h1 class="page-title">Budget</h1>
+
+      <div class="transactions-layout">
+        <div>
+          <div class="card">
+            <h2 class="card-title" id="budgetFormTitle">Set a budget</h2>
+            <form id="budgetForm">
+              <div class="form-group">
+                <label for="budgetCategory">Category</label>
+                <select id="budgetCategory">
+                  <option>Food</option>
+                  <option>Transport</option>
+                  <option>Housing</option>
+                  <option>Shopping</option>
+                  <option>Entertainment</option>
+                  <option>Health</option>
+                  <option>School</option>
+                  <option>Business</option>
+                  <option>Subscriptions</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="budgetAmount">Limit</label>
+                <input id="budgetAmount" type="text" inputmode="decimal" placeholder="0.00" required />
+              </div>
+              <div class="form-group">
+                <label for="budgetPeriod">Period</label>
+                <select id="budgetPeriod">
+                  <option>Monthly</option>
+                  <option>Annual</option>
+                </select>
+              </div>
+              <button class="submit-btn" id="budgetSubmitBtn" type="submit">+ Set budget</button>
+              <button class="cancel-btn" id="cancelBudgetEditBtn" type="button">Cancel edit</button>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <div class="sub-summary-grid">
+            <div class="sub-summary-box">
+              <p class="sub-summary-label">Total budgeted</p>
+              <p class="sub-summary-value" id="budgetTotalLimit">$0.00</p>
+            </div>
+            <div class="sub-summary-box">
+              <p class="sub-summary-label">Over budget</p>
+              <p class="sub-summary-value" id="budgetOverCount" style="color:#dc2626">0</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+              <h2 class="card-title" style="margin:0">Your budgets</h2>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <label style="font-size:13px;color:var(--text-muted);font-weight:500;">Showing:</label>
+                <select id="budgetMonthSelect" style="border:1.5px solid var(--border);border-radius:8px;padding:5px 10px;font-size:13px;font-family:var(--font-body);background:#fff;"></select>
+                <select id="budgetYearSelect" style="border:1.5px solid var(--border);border-radius:8px;padding:5px 10px;font-size:13px;font-family:var(--font-body);background:#fff;"></select>
+              </div>
+            </div>
+            <div id="budgetList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
+
