@@ -463,12 +463,13 @@ app.post("/api/budgets", async (req, res) => {
 
 connectMongo()
   .then(() => {
-    app.listen(PORT, () => {
-      console.log(`Spending tracker running at http://localhost:${PORT}`);
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Spending tracker running on port ${PORT}.`);
       console.log(`Using MongoDB database "${MONGODB_DB}".`);
     });
   })
   .catch(error => {
-    console.error("Failed to start spending tracker:", error.message);
+    console.error("Failed to start spending tracker:", error);
     process.exit(1);
   });
+
